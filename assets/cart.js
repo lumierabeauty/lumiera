@@ -38,13 +38,13 @@ var TT_URL="https://www.tiktok.com/@lumiera_beauty1";
 var STORE_KEY="lum-cart";
 var CUST_KEY="lum-cust";
 var LAST_KEY="lum-last-order";
-var BULK_MIN=5; /* 20% off from 5+ items (White Friday) */
+var BULK_MIN=5; /* 20% off from 5+ items */
 var BULK_PCT=20;
 var BULK_END=new Date("2026-11-28T00:00:00+02:00").getTime(); /* offer ends Nov 27, Cairo time */
-function bulkOn(){return Date.now()<BULK_END;}
+function bulkOn(){return false;} /* no bulk discount */
 var AR_DIGITS="٠١٢٣٤٥٦٧٨٩";
 
-function priceOf(p){return Math.round(p.price*0.9);} /* White Friday 10% price shown on the site */
+function priceOf(p){return Math.round(p.price*0.9);} /* current price shown on the site */
 function prod(n){for(var i=0;i<PRODUCTS.length;i++)if(PRODUCTS[i].n===n)return PRODUCTS[i];return null;}
 function lang(){try{return localStorage.getItem("lum-lang")==="en"?"en":"ar";}catch(e){return "ar";}}
 function digits(x,ln){var s=String(x);if(ln==="ar")s=s.replace(/[0-9]/g,function(d){return AR_DIGITS[+d];});return s;}
@@ -58,7 +58,7 @@ var T={
   title:"سلة الطلبات 🧺",
   empty:"السلة فاضية لسه.\nضيف صابون من المنتجات وهتلاقيه هنا.",
   total:"الإجمالي",
-  ship:"الشحن من ٣ أيام لأسبوع — الأسعار شاملة خصم الوايت فرايداي 10%",
+  ship:"الشحن من ٣ أيام لأسبوع",
   wa:"إتمام الطلب على واتساب",
   tt:"ابعت الطلب على تيك توك",
   copied:"تم نسخ الطلب ✅ ابعته في الرسايل",
@@ -85,7 +85,7 @@ var T={
   title:"Your cart 🧺",
   empty:"Your cart is empty.\nAdd a soap from the products and it will show up here.",
   total:"Total",
-  ship:"Shipping in 3 days to a week — prices include the 10% White Friday discount",
+  ship:"Shipping in 3 days to a week",
   wa:"Checkout on WhatsApp",
   tt:"Send the order on TikTok",
   copied:"Order copied ✅ paste it in the DMs",
