@@ -1,4 +1,4 @@
-/* Lumiera extras: White Friday countdown, box builder, share button, stock badge. */
+/* Lumiera extras: countdown (disabled), box builder, share button, stock badge. */
 (function(){
 "use strict";
 var P=[
@@ -21,18 +21,18 @@ var END=new Date("2026-11-28T00:00:00+02:00").getTime(); /* offer ends Nov 27, C
 var BOX=5,LOW=10,AD="٠١٢٣٤٥٦٧٨٩";
 var T={
  ar:{
-  cdTitle:"الجمعة البيضاء بتخلص بعد",d:"يوم",h:"ساعة",m:"دقيقة",s:"ثانية",cdEnd:"عرض الجمعة البيضاء خلص. شكرًا لكل اللي اشترى 🤍",
-  cdSub:"خصم ١٠٪ على أي صابونة، و٢٠٪ لما تاخد ٥ قطع أو أكتر",
-  bxTitle:"ركّب بوكسك 🎁",bxText:"اختار ٥ صابونات بنفسك وشوف خصم ٢٠٪ بيتحسب قدامك",bxBtn:"ابدأ التركيب",
+  cdTitle:"",d:"يوم",h:"ساعة",m:"دقيقة",s:"ثانية",cdEnd:"",
+  cdSub:"",
+  bxTitle:"ركّب بوكسك 🎁",bxText:"اختار ٥ صابونات بنفسك وضيفهم للسلة مرة واحدة",bxBtn:"ابدأ التركيب",
   bxHead:"ركّب بوكسك",bxEmpty:"فاضي",bxSub:"الإجمالي قبل الخصم",bxDisc:"خصم الكمية ٢٠٪",bxTot:"إجمالي البوكس",
   bxAdd:"أضف البوكس للسلة",bxLeft:"باقي {n} من {t}",bxFull:"البوكس اكتمل ✅",bxClose:"إغلاق",bxToast:"البوكس اتضاف للسلة ✅",bxNoDisc:"(العرض خلص)",
   share:"ابعتها لصاحبك على واتساب",shareMsg:"شوف صابونة لوميرا دي 🧼",
   low:"باقي {n} قطع بس",one:"باقي قطعة واحدة بس",two:"باقي قطعتين بس",out:"خلصت الكمية",egp:"جنيه"
  },
  en:{
-  cdTitle:"White Friday ends in",d:"days",h:"hours",m:"min",s:"sec",cdEnd:"The White Friday offer has ended. Thank you 🤍",
-  cdSub:"10% off any soap, and 20% off when you take 5 or more",
-  bxTitle:"Build your box 🎁",bxText:"Pick 5 soaps yourself and watch the 20% discount add up",bxBtn:"Start building",
+  cdTitle:"",d:"days",h:"hours",m:"min",s:"sec",cdEnd:"",
+  cdSub:"",
+  bxTitle:"Build your box 🎁",bxText:"Pick 5 soaps yourself and add them to your cart in one go",bxBtn:"Start building",
   bxHead:"Build your box",bxEmpty:"Empty",bxSub:"Subtotal",bxDisc:"Bulk discount 20%",bxTot:"Box total",
   bxAdd:"Add box to cart",bxLeft:"{n} of {t} left",bxFull:"Box complete ✅",bxClose:"Close",bxToast:"Box added to your cart ✅",bxNoDisc:"(offer ended)",
   share:"Send to a friend on WhatsApp",shareMsg:"Look at this LUMIERA soap 🧼",
@@ -45,7 +45,7 @@ function dg(x,ln){var s=String(x);if(ln==="ar")s=s.replace(/[0-9]/g,function(d){
 function fill(s,o,ln){return s.replace(/\{(\w+)\}/g,function(m,k){return dg(o[k],ln);});}
 function shown(p){return Math.round(p[1]*0.9);}
 function money(x,ln){return dg(x,ln)+" "+T[ln].egp;}
-function on(){return Date.now()<END;}
+function on(){return false;} /* White Friday ended */
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}
 function P_(n){return P[n-1];}
 function stockOf(n){var v=stock[String(n)];return typeof v==="number"?v:null;}
@@ -140,7 +140,7 @@ function renderModal(){
  function row(cls,a,b2){var r=el("div","lx-row "+cls);r.appendChild(el("span","",a));r.appendChild(el("span","",b2));f.appendChild(r);}
  row("",t.bxSub,money(c.sub,ln));
  if(c.disc>0)row("d",t.bxDisc,"-"+money(c.disc,ln));
- else if(picks.length>=BOX&&!on())row("d",t.bxDisc,t.bxNoDisc);
+
  row("t",t.bxTot,money(c.tot,ln));
  var add=el("button","lx-btn",t.bxAdd);add.type="button";add.disabled=picks.length<BOX;
  add.onclick=function(){
@@ -208,7 +208,7 @@ function ensureProduct(){
  sh.onclick=function(){
   var q=+sh.getAttribute("data-n"),pp=P_(q),l=lang();
   var link=location.origin+location.pathname+"#/p/"+q;
-  var txt=T[l].shareMsg+"\n"+(l==="ar"?pp[2]:pp[3])+" - "+money(shown(pp),l)+(l==="ar"?" (خصم الجمعة البيضاء ١٠٪)":" (White Friday -10%)")+"\n"+link;
+  var txt=T[l].shareMsg+"\n"+(l==="ar"?pp[2]:pp[3])+" - "+money(shown(pp),l)+"\n"+link;
   window.open("https://wa.me/?text="+encodeURIComponent(txt),"_blank");
  };
  var st=stockText(n,ln);
