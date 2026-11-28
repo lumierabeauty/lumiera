@@ -111,8 +111,8 @@ const QUESTIONS = [
 ];
 
 const TX = {
-  ar:{title:"أي صابونة فرعونية تشبهك؟ | LUMIERA",quizTitle:"أي صابونة فرعونية تشبهك؟ 🏺",sub:"جاوب 4 أسئلة عن بشرتك وروتينك، وهنرشحلك الصابونة المناسبة ليك من مجموعة لوميرا، بصورتها وسعرها بعرض الوايت فرايداي.",start:"ابدأ الاختبار",step:function(i,n){return "سؤال "+(i+1)+" من "+n;},badge:"صابونتك طلعت",cur:"جنيه",wfNote:"سعر الوايت فرايداي بعد خصم 10% 🎉",order:"اطلبها على واتساب",again:"العب تاني",hint:"شارك الاختبار مع صحابك وشوف صابونتهم إيه ✨",back:"← شوف كل منتجات لوميرا",toggle:"English",alt:"شعار لوميرا",wa:function(n){return "مرحبًا، لعبت اختبار «أي صابونة فرعونية تشبهك؟» على موقع لوميرا وطلعتلي: "+n+" 🧼 عايز أطلبها بعرض الوايت فرايداي.";}},
-  en:{title:"Which Pharaonic soap matches you? | LUMIERA",quizTitle:"Which Pharaonic soap matches you? 🏺",sub:"Answer 4 questions about your skin and routine, and we will recommend the right soap from the LUMIERA collection, with its photo and White Friday price.",start:"Start the quiz",step:function(i,n){return "Question "+(i+1)+" of "+n;},badge:"YOUR SOAP",cur:"EGP",wfNote:"White Friday price after 10% off 🎉",order:"Order on WhatsApp",again:"Play again",hint:"Share the quiz with your friends and see which soap they get ✨",back:"← See all LUMIERA products",toggle:"عربي",alt:"LUMIERA logo",wa:function(n){return "Hi, I took the \"Which Pharaonic soap matches you?\" quiz on the LUMIERA website and got: "+n+" 🧼 I want to order it with the White Friday offer.";}}
+  ar:{title:"أي صابونة فرعونية تشبهك؟ | LUMIERA",quizTitle:"أي صابونة فرعونية تشبهك؟ 🏺",sub:"جاوب 4 أسئلة عن بشرتك وروتينك، وهنرشحلك الصابونة المناسبة ليك من مجموعة لوميرا، بصورتها وسعرها.",start:"ابدأ الاختبار",step:function(i,n){return "سؤال "+(i+1)+" من "+n;},badge:"صابونتك طلعت",cur:"جنيه",wfNote:"",order:"اطلبها على واتساب",again:"العب تاني",hint:"شارك الاختبار مع صحابك وشوف صابونتهم إيه ✨",back:"← شوف كل منتجات لوميرا",toggle:"English",alt:"شعار لوميرا",wa:function(n){return "مرحبًا، لعبت اختبار «أي صابونة فرعونية تشبهك؟» على موقع لوميرا وطلعتلي: "+n+" 🧼 عايز أطلبها.";}},
+  en:{title:"Which Pharaonic soap matches you? | LUMIERA",quizTitle:"Which Pharaonic soap matches you? 🏺",sub:"Answer 4 questions about your skin and routine, and we will recommend the right soap from the LUMIERA collection, with its photo and price.",start:"Start the quiz",step:function(i,n){return "Question "+(i+1)+" of "+n;},badge:"YOUR SOAP",cur:"EGP",wfNote:"",order:"Order on WhatsApp",again:"Play again",hint:"Share the quiz with your friends and see which soap they get ✨",back:"← See all LUMIERA products",toggle:"عربي",alt:"LUMIERA logo",wa:function(n){return "Hi, I took the \"Which Pharaonic soap matches you?\" quiz on the LUMIERA website and got: "+n+" 🧼 I want to order it.";}}
 };
 function LG(){try{return localStorage.getItem("lum-lang")==="en"?"en":"ar";}catch(e){return "ar";}}
 function T(){return TX[LG()];}
@@ -170,7 +170,7 @@ function resultHTML(p){
       <div class="result-title">${nm}</div>
       <div class="result-en">${sec}</div>
       <img class="result-photo" src="./assets/ai-${String(p.n).padStart(2,"0")}-1.jpg" alt="${nm}" />
-      <div class="price"><span class="price-old">${p.price} ${t.cur}</span><span class="price-new">${wf} ${t.cur}</span></div>
+      <div class="price"><span class="price-new">${wf} ${t.cur}</span></div>
       <div class="wf-note">${t.wfNote}</div>
       <div class="result-actions">
         <a class="btn-gold" id="wa" href="${WA}${encodeURIComponent(msg)}" target="_blank" rel="noopener">${t.order}</a>
