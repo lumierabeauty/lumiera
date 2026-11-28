@@ -146,9 +146,9 @@ const TX = {
     cur:"جنيه",
     order:"اطلبها",
     halls:["قاعة قطع المساج","قاعة الأقراص الملكية","قاعة الأشكال"],
-    wfnote:"الأسعار المعروضة أسعار الوايت فرايداي بعد خصم 10%",
+    wfnote:"",
     follow:'تابعنا على <a href="https://www.tiktok.com/@lumiera_beauty1" target="_blank" rel="noopener">TikTok</a>',
-    wa:function(n){return "مرحبًا، شفت صابونة «"+n+"» في متحف لوميرا على الموقع وعايز أطلبها بعرض الوايت فرايداي.";}
+    wa:function(n){return "مرحبًا، شفت صابونة «"+n+"» في متحف لوميرا على الموقع وعايز أطلبها.";}
   },
   en:{
     title:"LUMIERA Museum",
@@ -160,9 +160,9 @@ const TX = {
     cur:"EGP",
     order:"Order",
     halls:["Massage Bars Hall","Royal Rounds Hall","Shapes Hall"],
-    wfnote:"Prices shown are White Friday prices after 10% off",
+    wfnote:"",
     follow:'Follow us on <a href="https://www.tiktok.com/@lumiera_beauty1" target="_blank" rel="noopener">TikTok</a>',
-    wa:function(n){return "Hi, I saw the \""+n+"\" soap in the LUMIERA Museum on your website and I'd like to order it with the White Friday offer.";}
+    wa:function(n){return "Hi, I saw the \""+n+"\" soap in the LUMIERA Museum on your website and I'd like to order it.";}
   }
 };
 
@@ -212,7 +212,7 @@ function render(){
       plaque.innerHTML=
         '<div class="plaque-name">'+name+'</div>'+
         '<div class="plaque-en">'+alt+'</div>'+
-        '<div class="plaque-price"><span class="old">'+p.price+'</span>'+wf+' '+t.cur+'</div>'+
+        '<div class="plaque-price">'+wf+' '+t.cur+'</div>'+
         '<a class="plaque-order" href="'+a.href+'" target="_blank" rel="noopener">'+t.order+'</a>';
       piece.appendChild(pno);
       piece.appendChild(plaque);
