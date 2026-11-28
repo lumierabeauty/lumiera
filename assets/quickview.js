@@ -48,7 +48,7 @@ function renderQV(){
  for(var k=1;k<=4;k++){(function(k){var i=el("img",k===1?"on":"");i.src=img(cur,k);i.alt="";i.onclick=function(){m.src=img(cur,k);th.querySelectorAll("img").forEach(function(z){z.classList.remove("on");});i.classList.add("on");};th.appendChild(i);})(k);}
  box.appendChild(th);
  box.appendChild(el("div","lqv-name",l==="ar"?p[1]:p[2]));
- var pr=el("div","lqv-pr");var old=el("s","",money(p[3],l));pr.appendChild(old);pr.appendChild(document.createTextNode(money(shown(p),l)));box.appendChild(pr);
+ var pr=el("div","lqv-pr");pr.appendChild(document.createTextNode(money(shown(p),l)));box.appendChild(pr);
  var act=el("div","lqv-act");
  var a=el("button","lqv-add",t.add);a.type="button";a.onclick=function(){var n=cur;closeQV();if(window.lumCart&&window.lumCart.addMany)window.lumCart.addMany([n],t.toast);};
  var f=el("a","lqv-full",t.full);f.href="#/p/"+cur;f.onclick=function(){closeQV();};
